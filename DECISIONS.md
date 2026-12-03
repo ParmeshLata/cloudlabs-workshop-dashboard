@@ -1,0 +1,7 @@
+# Decisions
+
+- **Data model:** Each lab has a stable ID, learner, state, step progress, step start time, runtime start time, region, VM size, and optional failure reason. The server seeds 120 records on startup. The included hourly rates are example values for the spend calculation, not a live Azure price feed.
+- **Server-side logic:** Filtering, sorting, live runtime spend, and session aggregates belong in the API so the browser displays consistent results and later clients can reuse the same calculations. Reprovisioning mutates the server's seeded record and is visible on the next fetch.
+- **AI feature:** The at-risk summary runs only when the instructor clicks its button. The backend selects failed labs and in-use learners on a step for at least 20 minutes, then sends only their lab ID, anonymized learner label, state, current step, progress, time on step, and failure reason to a local Ollama model through LangChain. It never sends learner email addresses. If Ollama, the model, or the packages are unavailable, server-side rules still return the flagged learners and next steps.
+- **Design intent:** Use compact rows, restrained status color, explicit labels, and a stable scan path so the operator can inspect a full cohort and find failures quickly.
+- **Next:** Persist state outside process memory, connect spend rates to the workshop's actual Azure pricing, and add authentication.

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142235">
+  <title>CloudLabs | Workshop operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="rail" aria-label="Application">
+    <a class="brand" href="/" aria-label="CloudLabs home"><span class="brand-mark">C</span><span>CloudLabs</span></a>
+    <div class="rail-section">WORKSHOP</div>
+    <a class="rail-link active" href="#environments"><span class="rail-glyph" aria-hidden="true">▦</span> Environments</a>
+    <div class="rail-bottom"><span class="avatar">OP</span><div><strong>Workshop ops</strong><small>Live session</small></div><span class="rail-more" aria-hidden="true">···</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span>Workshops</span><span class="slash">/</span><strong>Azure fundamentals</strong></div>
+      <div class="session-live"><span class="live-dot"></span> LIVE SESSION <span class="top-divider"></span><span id="last-updated">Connecting…</span></div>
+    </header>
+
+    <section class="page-head">
+      <div><p class="eyebrow">COHORT 24-B · 120 PROVISIONED LABS</p><h1>Workshop operations</h1><p class="subhead">Monitor learner labs and intervene where it matters.</p></div>
+      <button class="button button-secondary" id="refresh-button" type="button"><span class="refresh-icon" aria-hidden="true">↻</span> Refresh now</button>
+    </section>
+
+    <section class="summary" aria-label="Session summary">
+      <article class="metric"><div class="metric-label">ACTIVE ENVIRONMENTS <span class="info" title="Provisioning, ready, and in-use environments">i</span></div><div class="metric-value" id="active-count">—</div><div class="metric-foot"><span class="metric-sub" id="in-use-count">— in use</span><span class="micro-track"><i id="active-bar"></i></span></div></article>
+      <article class="metric metric-alert"><div class="metric-label">NEEDS ATTENTION</div><div class="metric-value" id="failure-count">—</div><div class="metric-foot"><span class="metric-sub">Failed environments</span><button class="text-button" data-state-filter="failed">Review failures <span aria-hidden="true">→</span></button></div></article>
+      <article class="metric"><div class="metric-label">ESTIMATED SESSION SPEND</div><div class="metric-value" id="spend-value">—</div><div class="metric-foot"><span class="metric-sub">Based on runtime × hourly rate</span><span class="metric-tag">USD</span></div></article>
+      <article class="metric"><div class="metric-label">AVERAGE COMPLETION</div><div class="metric-value" id="completion-value">—</div><div class="metric-foot"><span class="metric-sub">Across all learners</span><span class="metric-tag" id="total-learners">120 learners</span></div></article>
+    </section>
+
+    <section class="workspace" id="environments">
+      <div class="section-head"><div><h2>Lab environments <span id="row-total" class="row-total">120</span></h2><p>Sorted to surface failures and stalled learners first.</p></div><div class="section-tools"><button class="button button-secondary risk-trigger" id="generate-risk" type="button">Generate at-risk summary</button><div class="legend"><span><i class="legend-dot dot-failed"></i>Failed</span><span><i class="legend-dot dot-provisioning"></i>Provisioning</span><span><i class="legend-dot dot-inuse"></i>In use</span></div></div></div>
+      <section class="risk-panel" id="risk-panel" aria-live="polite" hidden>
+        <div class="risk-panel-head"><div><p class="risk-kicker">LEARNER SUPPORT REVIEW</p><h3 id="risk-summary">At-risk summary</h3><p class="risk-note" id="risk-note"></p></div><button class="risk-close" id="close-risk" type="button" aria-label="Hide at-risk summary">×</button></div>
+        <ul class="risk-alerts" id="risk-alerts"></ul>
+      </section>
+      <div class="toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search learner, lab, or step…" autocomplete="off"><kbd> / </kbd></label>
+        <label class="filter-wrap"><span class="sr-only">Filter by state</span><select id="state-filter"><option value="">All states</option><option value="failed">Failed</option><option value="in_use">In use</option><option value="provisioning">Provisioning</option><option value="ready">Ready</option><option value="deprovisioned">Deprovisioned</option></select></label>
+        <span class="toolbar-divider"></span><span class="auto-update"><i class="live-dot"></i> Auto-updating <span>· 5s</span></span>
+      </div>
+      <div class="table-shell" id="table-shell" aria-live="polite">
+        <table>
+          <thead><tr><th scope="col"><button class="sort-button" data-sort="learner">LEARNER <span>↕</span></button></th><th scope="col"><button class="sort-button" data-sort="state">STATUS <span>↕</span></button></th><th scope="col">CURRENT STEP</th><th scope="col"><button class="sort-button" data-sort="progress">PROGRESS <span>↕</span></button></th><th scope="col"><button class="sort-button" data-sort="step_elapsed_seconds">TIME ON STEP <span>↕</span></button></th><th scope="col">REGION</th><th scope="col"><button class="sort-button" data-sort="estimated_spend">SPEND <span>↕</span></button></th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="environment-rows"></tbody>
+        </table>
+        <div class="state-panel" id="state-panel" hidden></div>
+      </div>
+      <footer class="table-footer"><span id="showing-count">Showing 120 of 120 environments</span><span>Session ID <strong>AZ-24B-1202</strong></span><span class="data-note">Spend is an estimate</span></footer>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
